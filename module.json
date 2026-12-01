@@ -4,7 +4,7 @@
     "description": "Did you love Ember's vistas? Would you settle for the poor man's version while you wait? Then this is the module for you.",
     "version": "",
     "compatibility": {
-        "minimum": "14",
+        "minimum": "14.371",
         "verified": "14.371"
     },
     "authors": [

@@ -210,3 +210,43 @@ Hooks.once("canvasReady", () => {
         }
     });
 });
+
+Hooks.on("ready", () => {
+    checkForMigrations();
+});
+
+async function checkForMigrations() {
+    // Scenes created in v0.2.4 or earlier need an anchor/position fix
+    const scenesToMigrateFromV13 = game.scenes.filter(s => s.flags[Constants.MODULE_ID]?.isVista
+        && s.flags[Constants.MODULE_ID].moduleVersion !== "0"
+        && foundry.utils.isNewerVersion("0.2.4x", s.flags[Constants.MODULE_ID].moduleVersion ?? 0));
+    if (scenesToMigrateFromV13.length) {
+        const proceed = await foundry.applications.api.DialogV2.confirm({
+            window: { title: "SimpleVistas.Migrations.Dialog.Title" },
+            content: _loc("SimpleVistas.Migrations.Dialog.Content"),
+            rejectClose: false,
+            modal: true
+        });
+        if ( proceed ) {
+            for (const scene of scenesToMigrateFromV13) {
+                const tileUpdates = canvas.tiles.objects.children
+                    .filter(t => t.document.texture.anchorX === 0)
+                    .map(t => ({
+                        _id: t.id,
+                        x: t.document.x + t.document.width / 2,
+                        y: t.document.y + t.document.height / 2,
+                        texture: {"anchorX": 0.5, "anchorY": 0.5}
+                    }));    
+                await scene.updateEmbeddedDocuments("Tile", tileUpdates);
+            }
+            const sceneUpdates = scenesToMigrateFromV13.map(s => ({
+                _id: s.id,
+                flags: {
+                    [Constants.MODULE_ID]: { moduleVersion: game.modules.get(Constants.MODULE_ID).version }
+                }
+            }));
+            await Scene.updateDocuments(sceneUpdates);
+        }
+    }
+}
+

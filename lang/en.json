@@ -22,5 +22,12 @@
     "SimpleVistas.Settings.TokenImageSource": "Token Image Source",
     "SimpleVistas.Settings.TokenImageSource_Hint": "Tokens in Vista scenes can use either the actor portrait image or the regular token texture",
 
-    "SimpleVistas.Mirror": "Mirror"
+    "SimpleVistas.Mirror": "Mirror",
+
+    "SimpleVistas.Migrations": {
+        "Dialog": {
+            "Title": "Simple Vistas - Scene Migration",
+            "Content": "<p>Some of your existing Simple Vistas scenes were created in an older version and need to be migrated.</p><p>If you prefer, you can choose to postpone this operation to take a backup; you will be presented with this option again on the next refresh.</p><p>Do you want to run the migration now?</p>"
+        }
+    }
 }

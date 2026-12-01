@@ -1093,15 +1093,16 @@
       "foregroundWidth": 70,
       "horizonTop": 0.37,
       "maxTop": 0.56,
-      "parallax": 0.2
+      "parallax": 0.2,
+      "moduleVersion": "0.4.0"
     }
   },
   "_stats": {
-    "coreVersion": "14.361",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
-    "systemVersion": "5.3.3",
-    "createdTime": 1779212253770,
-    "modifiedTime": 1779212253770,
+    "systemVersion": "6.1.2",
+    "createdTime": 1796167780865,
+    "modifiedTime": 1796167780865,
     "lastModifiedBy": "RvLiFeYCwD7BRpbO",
     "exportSource": null,
     "compendiumSource": null,
